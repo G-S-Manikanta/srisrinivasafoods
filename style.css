@@ -225,6 +225,37 @@ a:hover {
 }
 
 /* ================= Header & Navbar ================= */
+.seasonal-announcement {
+  overflow: hidden;
+  background: var(--accent-gold);
+  color: #3a0401;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.seasonal-announcement-track {
+  display: flex;
+  width: max-content;
+  animation: seasonal-announcement-scroll 28s linear infinite;
+}
+
+.seasonal-announcement-track span {
+  flex: 0 0 auto;
+  padding: 6px 2rem;
+  white-space: nowrap;
+}
+
+.seasonal-announcement:hover .seasonal-announcement-track,
+.seasonal-announcement:focus-within .seasonal-announcement-track {
+  animation-play-state: paused;
+}
+
+@keyframes seasonal-announcement-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .site-header {
   background-color: var(--header-bg);
   border-bottom: 2px solid var(--border-color);
@@ -385,6 +416,85 @@ a:hover {
   height: 10px;
   height: 8px;
   background: repeating-linear-gradient(45deg, var(--accent-gold), var(--accent-gold) 15px, var(--primary-dark) 15px, var(--primary-dark) 30px);
+}
+
+.seasonal-product-feature {
+  position: relative;
+  overflow: hidden;
+  max-width: 860px;
+  margin: 16px auto 22px;
+  padding: 16px 22px;
+  color: var(--text-main);
+  background: var(--quote-bg);
+  border: 1px solid var(--accent-gold);
+  border-left: 5px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.seasonal-product-inner {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.seasonal-product-copy {
+  flex: 1;
+}
+
+.seasonal-product-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: #fcd34d;
+  color: #3a0401;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.seasonal-product-feature h2 {
+  margin-bottom: 5px;
+  color: var(--primary);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.seasonal-product-feature p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.seasonal-product-order {
+  flex-shrink: 0;
+  margin-top: 10px;
+  background: #fcd34d;
+  color: #3a0401 !important;
+  font-size: 0.9rem;
+  padding: 7px 13px;
+}
+
+.seasonal-product-order:hover {
+  background: #fbbf24;
+  color: #3a0401 !important;
+}
+
+.seasonal-product-icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  place-items: center;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  background: var(--accent-gold-light);
+  color: var(--accent-gold-dark);
+  font-size: 2.7rem;
 }
 
 .hero-inner {
@@ -1910,6 +2020,21 @@ a:hover {
 
 /* Mobile & Small Tablet Devices (<= 860px) */
 @media (max-width: 860px) {
+  .seasonal-product-inner {
+    gap: 14px;
+  }
+
+  .seasonal-product-icon {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+    font-size: 2.2rem;
+  }
+
+  .seasonal-product-order {
+    margin-top: 18px;
+  }
+
   .top-bar-inner {
     flex-direction: column;
     text-align: center;
@@ -1989,6 +2114,23 @@ a:hover {
 
 /* Small Mobile Screens (<= 480px) */
 @media (max-width: 480px) {
+  .seasonal-announcement {
+    font-size: 0.8rem;
+  }
+
+  .seasonal-product-feature {
+    margin: 14px auto 18px;
+    padding: 14px;
+  }
+
+  .seasonal-product-icon {
+    display: none;
+  }
+
+  .seasonal-product-order {
+    width: 100%;
+  }
+
   .top-bar-inner {
     gap: 6px;
   }
@@ -2017,5 +2159,23 @@ a:hover {
     right: 14px;
     padding: 8px 14px;
     font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-announcement-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+  }
+
+  .seasonal-announcement-track span {
+    display: none;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .seasonal-announcement-track span:first-child {
+    display: block;
   }
 }
